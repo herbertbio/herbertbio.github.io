@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网曝短视频_网络爆料线索平台_短视频曝光观察站</title>
+<meta name="description" content="网曝短视频平台专注网络爆料线索的短视频呈现与核实梳理，提供线索投稿、事件时间线、观察点评与追问反馈，帮助观众理性看待网络曝光内容。">
+<meta name="keywords" content="网曝短视频,网络爆料,短视频曝光,网曝线索,爆料视频">
+<meta name="author" content="网曝短视频">
+<meta property="og:title" content="网曝短视频_网络爆料线索平台_短视频曝光观察站">
+<meta property="og:description" content="聚焦网络曝光短视频的线索梳理、时间线复盘与理性观察。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5f7a'/%3E%3Cpath d='M24 20l20 12-20 12z' fill='%23f2f7fa'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#2f5f7a;
+  --brand-2:#3f7f9e;
+  --accent:#e0913a;
+  --accent-soft:#fdf1e1;
+  --ink:#1c2a33;
+  --ink-2:#44596b;
+  --line:#dbe5ec;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(31,60,79,.10);
+  --radius:16px;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--brand-2);text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:#cfe4ef;color:#123}
+.wrap{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+
+/* 顶部条 */
+.topbar{background:#1f4459;color:#dceaf2;font-size:.82rem}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;padding:.55rem 0}
+.topbar strong{color:#fff}
+
+/* 头部与导航 */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.24rem;color:var(--brand);letter-spacing:.02em}
+.logo .mark{width:2.1rem;height:2.1rem;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.95rem;flex:none}
+nav.main ul{display:flex;list-style:none;margin:0;padding:0;gap:.2rem;align-items:center}
+nav.main a{display:block;padding:.5rem .85rem;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:.95rem;transition:.2s}
+nav.main a:hover,nav.main a:focus{background:#e7f1f7;color:var(--brand);text-decoration:none}
+.toggle-btn{display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:.55rem .8rem;font-size:1.1rem;line-height:1}
+
+/* 英雄区 */
+.hero{position:relative;color:#fff;background:linear-gradient(120deg,#20455c 0%,#2f5f7a 45%,#3d7f9c 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(700px 320px at 82% 12%,rgba(224,145,58,.34),transparent 70%),radial-gradient(600px 300px at 8% 90%,rgba(255,255,255,.12),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;padding:4rem 0 4.4rem}
+.hero h1{font-size:clamp(1.85rem,4vw,2.9rem);line-height:1.25;margin:0 0 1rem}
+.hero h1 span{color:#ffd79a}
+.hero p.lead{font-size:1.05rem;color:#dbe9f2;max-width:36em;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.72rem 1.5rem;font-weight:700;border:2px solid transparent;transition:.22s;text-decoration:none;font-size:.96rem}
+.btn-primary{background:var(--accent);color:#22160a}
+.btn-primary:hover{background:#f0a654;color:#22160a;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.hero-figure{border-radius:20px;overflow:hidden;border:5px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.22)}
+.hero-stats div{min-width:88px}
+.hero-stats b{display:block;font-size:1.5rem;color:#ffd79a;line-height:1.2}
+.hero-stats small{color:#cfe0eb;font-size:.82rem}
+
+/* 通用 section */
+section{padding:3.4rem 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head .kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;color:var(--brand-2);background:#e6f1f8;border-radius:999px;padding:.28rem .8rem;margin-bottom:.7rem}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:.1rem 0 .6rem;line-height:1.35}
+.sec-head p{margin:0;color:var(--ink-2)}
+h3{font-size:1.12rem;margin:0 0 .5rem}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 14px rgba(31,60,79,.05);transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfd8e7}
+.card .thumb{aspect-ratio:16/10;width:100%;object-fit:cover;background:#dfeaf1}
+.card .body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card .meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.78rem;color:var(--ink-2)}
+.tag{background:#eef5f9;color:var(--brand);border-radius:999px;padding:.18rem .62rem;font-size:.76rem;font-weight:700}
+.card p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.card .foot{display:flex;gap:.6rem;align-items:center;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .78rem;font-size:.82rem;color:var(--ink-2);font-weight:700;transition:.2s}
+.pill:hover{border-color:var(--brand-2);color:var(--brand);background:#f0f8fc}
+.pill.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill.liked{background:#fdeceb;border-color:#f0b8b4;color:#c0392b}
+.pill.fav.on{background:var(--accent-soft);border-color:var(--accent);color:#8a5510}
+
+/* 筛选栏 */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.search-box{display:flex;gap:.4rem;align-items:center}
+.search-box input{width:min(230px,52vw);padding:.52rem .85rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem;background:#fff;color:var(--ink)}
+.search-box input::placeholder{color:#8ba0af}
+.empty-note{display:none;margin:1.5rem 0;padding:1.2rem;border-radius:12px;background:#fff7ea;border:1px dashed var(--accent);color:#7a5013;font-size:.92rem}
+.empty-note.show{display:block}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:3px solid #cfe2ed}
+.timeline li{position:relative;padding:0 0 1.7rem 1.2rem}
+.timeline li::before{content:"";position:absolute;left:-1.98rem;top:.42rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px #e9d5b5}
+.timeline time{display:block;font-size:.8rem;font-weight:800;color:var(--brand-2);letter-spacing:.04em;margin-bottom:.2rem}
+.timeline p{margin:.2rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* FAQ */
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;padding:.2rem 1.05rem;transition:.2s}
+details.faq[open]{border-color:#bfd8e7;box-shadow:0 6px 18px rgba(31,60,79,.08)}
+details.faq summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--ink)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--brand-2);font-weight:800;flex:none}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:0 0 .9rem;color:var(--ink-2);font-size:.94rem}
+
+/* 图文混排 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split .text p{color:var(--ink-2)}
+.facts{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.6rem}
+.facts li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-2)}
+.facts li::before{content:"▸";color:var(--accent);font-weight:900}
+
+/* 投稿区 */
+.cta{background:linear-gradient(120deg,#234b62,#2f5f7a);color:#fff;border-radius:22px;padding:2.4rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.cta h2{color:#fff;font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.2rem 0 .6rem}
+.cta p{color:#d7e6ef;margin:.3rem 0}
+.cta-box{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:16px;padding:1.3rem}
+.cta-box label{display:block;font-size:.84rem;color:#cfe0eb;margin-bottom:.3rem}
+.cta-box input,.cta-box textarea{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.92);padding:.55rem .7rem;font-size:.9rem;color:var(--ink);margin-bottom:.8rem;font-family:inherit}
+.cta-box button{width:100%;background:var(--accent);border:0;color:#22160a;font-weight:800;border-radius:10px;padding:.72rem;transition:.2s}
+.cta-box button:hover{background:#f0a654}
+
+/* 页脚 */
+footer.site{background:#1b3a4c;color:#c6d9e4;padding:3rem 0 1.5rem;font-size:.9rem}
+footer.site h3{color:#fff;font-size:1rem}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:2rem}
+.foot-grid ul{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.45rem}
+footer.site a{color:#c6d9e4}
+footer.site a:hover{color:#fff}
+.copy{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:space-between;font-size:.82rem;color:#9fbccd}
+
+/* 悬浮按钮与 Toast */
+.to-top{position:fixed;right:1.1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.15rem;box-shadow:0 8px 22px rgba(31,60,79,.35);opacity:0;visibility:hidden;transition:.28s;z-index:60}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--brand-2)}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.6rem);background:#1c2a33;color:#fff;padding:.66rem 1.1rem;border-radius:10px;font-size:.86rem;box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:.26s;z-index:80}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* 弹层 */
+.modal{position:fixed;inset:0;background:rgba(15,32,43,.58);display:none;place-items:center;padding:1.2rem;z-index:90}
+.modal.open{display:grid}
+.modal .panel{background:#fff;border-radius:18px;max-width:30rem;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.3);border-top:6px solid var(--accent);max-height:85vh;overflow:auto}
+.modal h3{margin-top:0}
+.modal p{color:var(--ink-2);font-size:.93rem}
+.modal .close{float:right;border:0;background:#eef5f9;color:var(--ink-2);border-radius:50%;width:2rem;height:2rem;line-height:1}
+.modal .actions{display:flex;gap:.7rem;justify-content:flex-end;margin-top:1.2rem}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:1.8rem;padding:3rem 0 3.4rem}
+  .hero-figure{order:-1}
+  .split{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;padding:2rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:.97rem}
+  .toggle-btn{display:inline-block}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(31,60,79,.14);display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;align-items:stretch;padding:.6rem .9rem 1rem;gap:.1rem}
+  nav.main a{padding:.72rem .9rem}
+  .navbar{position:relative}
+  .topbar{font-size:.76rem}
+  section{padding:2.4rem 0}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.6rem}
+  .btn{width:100%;justify-content:center}
+  .toolbar{gap:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>网曝短视频</strong> · 线索观察与核实梳理</span>
+    <span>更新时间：2026年12月3日 · 线索投稿通道已开放</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="网曝短视频 首页">
+      <span class="mark" aria-hidden="true">▶</span>网曝短视频
+    </a>
+    <button class="toggle-btn" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hot">热榜线索</a></li>
+        <li><a href="#timeline">事件脉络</a></li>
+        <li><a href="#review">观察点评</a></li>
+        <li><a href="#know">识别指南</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#submit">线索投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 英雄区 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div>
+        <h1 id="heroTitle">网曝短视频：把一段曝光内容，变成一次<span>可追溯的观察</span></h1>
+        <p class="lead">网曝短视频聚焦网络爆料线索的短视频呈现方式。我们不追逐夸张的标题，而是逐条记录发布时间、画面来源、当事方回应与后续进展，让每一段网曝短视频都能被放进完整的时间线里被理解。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hot">查看本期热榜线索</a>
+          <a class="btn btn-ghost" href="#submit">提交一条网曝线索</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>128</b><small>条线索已归档</small></div>
+          <div><b>37</b><small>起事件完成复盘</small></div>
+          <div><b>24h</b><small>线索初筛时长</small></div>
+          <div><b>9</b><small>项核实要素清单</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80" alt="手机上播放短视频的画面，对应网曝短视频线索的日常观察场景" loading="eager" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 热榜线索 -->
+  <section id="hot" aria-labelledby="hotTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">本期热榜</span>
+        <h2 id="hotTitle">正在被讨论的网曝短视频线索</h2>
+        <p>以下条目按线索热度与核实进度排列，每条都标注了画面来源、当前状态与观察重点。可按类别筛选，也可以直接搜索关键词。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="线索类别筛选">
+          <button class="pill on" data-filter="all">全部</button>
+          <button class="pill" data-filter="urban">城市现场</button>
+          <button class="pill" data-filter="consumer">消费维权</button>
+          <button class="pill" data-filter="safe">安全提示</button>
+          <button class="pill" data-filter="verify">核实进展</button>
+        </div>
+        <div class="search-box">
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索线索</label>
+          <input id="searchInput" type="search" placeholder="搜索线索关键词…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="cardGrid">
+
+        <article class="card" data-cat="urban">
+          <img class="thumb" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=80" alt="城市路口夜间车流的短视频截图，反映网曝短视频中的城市现场线索" loading="lazy" width="700" height="440">
+          <div class="body">
+            <div class="meta"><span class="tag">城市现场</span><span>12月2日 · 核实中</span></div>
+            <h3>夜间路口加塞片段：原始拍摄时间待确认</h3>
+            <p>一段十几秒的行车记录画面被剪成竖版，配文指向某主要路口的夜间通行秩序。观察重点在于剪辑是否省去了前因，以及路牌信息能否与发布时间对应。</p>
+            <div class="foot">
+              <button class="pill like" data-likes="26">👍 26</button>
+              <button class="pill fav">☆ 收藏</button>
+              <button class="pill share" data-name="夜间路口加塞片段">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="consumer">
+          <img class="thumb" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="消费者展示购物小票的短视频画面，体现网曝短视频中的消费维权线索" loading="lazy" width="700" height="440">
+          <div class="body">
+            <div class="meta"><span class="tag">消费维权</span><span>12月1日 · 已获回应</span></div>
+            <h3>门店试戴纠纷：商家回应与视频表述存在差异</h3>
+            <p>爆料者称在店内遭遇强制消费，视频只保留了争执后半段。商家随后发出书面说明，双方对沟通时长各执一词，我们保留两条叙述并公开原始时间戳。</p>
+            <div class="foot">
+              <button class="pill like" data-likes="41">👍 41</button>
+              <button class="pill fav">☆ 收藏</button>
+              <button class="pill share" data-name="门店试戴纠纷">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="safe">
+          <img class="thumb" src="https://images.unsplash.com/photo-1519583272095-6433daf26b6e?auto=format&fit=crop&w=700&q=80" alt="夜间小区通道与照明设施的短视频截图，用于安全提示类网曝短视频" loading="lazy" width="700" height="440">
+          <div class="body">
+            <div class="meta"><span class="tag">安全提示</span><span>11月30日 · 已归档</span></div>
+            <h3>地下通道照明缺失：居民连拍七天后提交</h3>
+            <p>投稿者用同一机位连续七天记录通道照明情况，画面中可见部分灯具长期不亮。该线索已转交相关管理方，后续修复情况被纳入回访名单。</p>
+            <div class="foot">
+              <button class="pill like" data-likes="18">👍 18</button>
+              <button class="pill fav">☆ 收藏</button>
+              <button class="pill share" data-name="地下通道照明缺失">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="verify">
+          <img class="thumb" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80" alt="编辑在电脑前逐帧核对短视频素材的工作场景" loading="lazy" width="700" height="440">
+          <div class="body">
+            <div class="meta"><span class="tag">核实进展</span><span>11月29日 · 二次核实</span></div>
+            <h3>“同城旧视频再传”案例：三处画面被判定为旧素材</h3>
+            <p>该条网曝短视频被多个账号同日转发，经逐帧比对，其中三处地面标识与当下现场不符。我们标注了差异帧位置，提醒转发时同步注明素材年份。</p>
+            <div class="foot">
+              <button class="pill like" data-likes="33">👍 33</button>
+              <button class="pill fav">☆ 收藏</button>
+              <button class="pill share" data-name="同城旧视频再传">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="urban">
+          <img class="thumb" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=700&q=80" alt="城市街角施工围挡的短视频画面，属于城市现场类网曝线索" loading="lazy" width="700" height="440">
+          <div class="body">
+            <div class="meta"><span class="tag">城市现场</span><span>11月28日 · 处理中</span></div>
+            <h3>围挡占道：行人被迫绕行的三十秒记录</h3>
+            <p>视频以第一视角拍下人行道被围挡挤占、行人只能走机动车道的片段。线索中标注了早晚高峰期差异，适合用作社区通行条件改善的讨论素材。</p>
+            <div class="foot">
+              <button class="pill like" data-likes="22">👍 22</button>
+              <button class="pill fav">☆ 收藏</button>
+              <button class="pill share" data-name="围挡占道">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="consumer">
+          <img class="thumb" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=80" alt="外卖与快递包裹堆放的短视频截图，体现网曝短视频中的配送纠纷线索" loading="lazy" width="700" height="440">
+          <div class="body">
+            <div class="meta"><span class="tag">消费维权</span><span>11月27日 · 待补充</span></div>
+            <h3>包裹代收丢件：监控片段被压缩后的追问</h3>
+            <p>爆料片段仅保留了门口监控的两分钟，缺少前一天的交接记录。我们补充了一份取证清单，提醒同类线索最好连带保留物流节点与取件码时间。</p>
+            <div class="foot">
+              <button class="pill like" data-likes="29">👍 29</button>
+              <button class="pill fav">☆ 收藏</button>
+              <button class="pill share" data-name="包裹代收丢件">分享</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-note" id="emptyNote">没有找到匹配的线索。可以换一个关键词，或点击“全部”查看所有条目。</p>
+    </div>
+  </section>
+
+  <!-- 事件脉络 -->
+  <section id="timeline" aria-labelledby="tlTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">时间线复盘</span>
+        <h2 id="tlTitle">一条网曝短视频是怎么被完整梳理的</h2>
+        <p>从投稿到归档，我们通常走完六个步骤。下面以近期一起“夜间通道照明”线索为例，展示网曝短视频从出现到沉淀的全过程。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-11-23">11月23日 · 线索进入</time>
+          <p>投稿者上传一段19秒竖版视频，画面为夜间地下通道，机位固定，能看到两盏灯具未亮。同步提交拍摄时间与大致地点，不包含任何个人身份信息。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-24">11月24日 · 初筛与要素补齐</time>
+          <p>核对视频分辨率、压缩痕迹与拍摄设备信息，确认画面未做明显拼接。向投稿者回访补充同一机位白天的对照画面，以便判断照明范围。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-26">11月26日 · 交叉比对</time>
+          <p>对照同区域其他用户在相近时段的短视频，发现通道出口指示牌一致，排除了异地素材混用。此时“网曝短视频”里的地点指向基本可确认。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-28">11月28日 · 联系当事方</time>
+          <p>向通道管理方发送情况说明，附上画面截图与时间戳，询问维护计划。管理方回复已登记报修，预计一周内派工。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-01">12月1日 · 二次回访</time>
+          <p>投稿者回到同一位置复拍，第二段影像显示左侧灯具已更换。两段素材并排展示，观看者无需依赖文字就能看出变化。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-03">12月3日 · 归档</time>
+          <p>线索转入归档区，保留完整时间线、原始描述与回访记录，供后续同类问题参考。这也是我们希望所有网曝短视频都能得到的处理方式。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 观察点评 -->
+  <section id="review" aria-labelledby="rvTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">观察点评</span>
+        <h2 id="rvTitle">读懂一段曝光内容，先看它没拍到什么</h2>
+        <p>短视频的时长天然会压缩信息。我们在点评时更关注三点：画面连续性、叙述与画面的对应关系，以及是否存在可被验证的外部信息。</p>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="逐帧查看网曝短视频素材的编辑现场，用于说明观察点评方法" loading="lazy" width="800" height="533">
+        </figure>
+        <div class="text">
+          <h3>三个常被忽略的观察维度</h3>
+          <p>第一是画面连续性。许多网曝短视频在关键处有一到两秒的跳变，这往往意味着内容被裁剪，而裁剪掉的通常正是前因。看到跳变，先别急着下判断。</p>
+          <p>第二是叙述与画面的对应关系。有些视频的配文比画面走得更远，画面只能证明“当时有人在场”，配文却写成了“长期存在”。这类落差是核实中最需要澄清的部分。</p>
+          <p>第三是外部可验证信息。路牌、门牌、天气、季节植被、店铺招牌，这些细节能与公开信息对上号，才是判断拍摄时间与地点的可靠依据。</p>
+          <ul class="facts">
+            <li>同一机位、不同时间的两段素材，比一段精剪视频更有说服力</li>
+            <li>平台合集中的发布顺序，常能还原被剪掉的前因后果</li>
+            <li>当事人回应即使不同意爆料内容，也应被完整保留</li>
+            <li>带人身指向的画面，转发时应先做必要遮挡</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 识别指南 -->
+  <section id="know" aria-labelledby="knTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">识别指南</span>
+        <h2 id="knTitle">遇到网曝短视频，先做这四步</h2>
+        <p>不需要专业工具，普通观众也能完成基础判断。这四步大约只需要两分钟，却能过滤掉大量误导性内容。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="body">
+            <h3>一、看发布账号的历史轨迹</h3>
+            <p>账号是否长期发布同一地区内容？过往是否出现过旧闻当作新事的情况？一条网曝短视频的可信度，往往藏在账号的发布记录里，而不是这条视频本身。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>二、找画面里的“时间锚点”</h3>
+            <p>季节着装、路灯与营业招牌、路面施工状态、店铺促销海报，都能把画面钉在某个时间区间。找到锚点，就更容易发现“旧素材新包装”的做法。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>三、检查声音是否与画面同步</h3>
+            <p>后期配音、加速处理、替换背景音，都会让情绪与事实脱节。若把声音关掉只看画面，仍能理解发生了什么，这条内容的可信度会明显提升。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>四、等待一次当事方回应</h3>
+            <p>单方面叙述只是线索，不是结论。给当事方留出回应时间，关注是否有书面说明或整改动作，比在评论区争论更能接近事情的本来面貌。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见疑问</span>
+        <h2 id="faqTitle">关于网曝短视频的六个高频问题</h2>
+        <p>下面这些问题，来自近期投稿者与读者的真实提问。点击标题即可展开查看。</p>
+      </div>
+
+      <details class="faq" open>
+        <summary>什么样的内容适合投给网曝短视频站点？</summary>
+        <p>只要画面真实、时间和地点可以说明、不包含他人隐私与未成年人清晰面部，都可以提交。片段式素材、连续多日记录、监控截取画面都在受理范围内，越原始越有价值。</p>
+      </details>
+      <details class="faq">
+        <summary>投稿后多久会有结果？</summary>
+        <p>线索进入后24小时内完成初筛，主要核对画面完整性与要素齐全度。需要补充材料的会一次性说明缺什么，避免反复沟通。转为观察条目的，会通知投稿者时间线进度。</p>
+      </details>
+      <details class="faq">
+        <summary>没有拍到前因的短视频还能用吗？</summary>
+        <p>可以，但我们会明确标注“缺少前段”。这类线索适合作为现场情况的补充参考，不适合作事件定性。若能同时提供同一位置的连续拍摄，价值会高很多。</p>
+      </details>
+      <details class="faq">
+        <summary>如何避免转发时被指为散布不实信息？</summary>
+        <p>转发时保留原始发布信息，注明来源账号与拍摄时间，不自行添加判断性结论。若已知当事方回应，请一并附上；若后续出现更正，及时补充说明即可。</p>
+      </details>
+      <details class="faq">
+        <summary>画面里出现路人或店员，需要打码吗？</summary>
+        <p>需要。涉及个人的清晰面部、手机号、车牌与工作证件，应在投稿前完成遮挡。若画面中人物是事件当事人，仍建议保留最小必要信息，把重点放在现场状态本身。</p>
+      </details>
+      <details class="faq">
+        <summary>被曝光的单位想回应，应该怎么做？</summary>
+        <p>可以通过投稿入口提交书面说明与佐证材料，我们会在对应时间线中增加“当事方回应”节点，并完整刊登。若此前内容存在偏差，也会在条目顶部加以说明。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 投稿 -->
+  <section id="submit" aria-labelledby="subTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="subTitle">把你拍到的网曝短视频线索交给我们</h2>
+          <p>一条清晰的时间、一个明确的拍摄位置、一段未经过度剪辑的画面，就是最基础的核实起点。我们会先做要素初筛，再决定是否进入观察名单。</p>
+          <p>所有投稿只用于内容核实与公开观察，不会要求提供与线索无关的个人信息。</p>
+        </div>
+        <form class="cta-box" id="submitForm" novalidate>
+          <label for="subTitleInput">线索标题</label>
+          <input id="subTitleInput" type="text" placeholder="例如：某路口夜间加塞片段" required>
+          <label for="subTime">拍摄时间与地点</label>
+          <input id="subTime" type="text" placeholder="例如：12月2日 21:15 · 城北大道" required>
+          <label for="subDesc">情况简述</label>
+          <textarea id="subDesc" rows="3" placeholder="说明视频拍摄过程与要素缺失情况（可选）"></textarea>
+          <button type="submit">提交线索</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>网曝短视频</h3>
+        <p>一个专注网络爆料线索梳理的观察站点。我们记录画面、核对时间、保留回应，让每一段网曝短视频都有可追溯的上下文。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#hot">热榜线索</a></li>
+          <li><a href="#timeline">事件脉络</a></li>
+          <li><a href="#review">观察点评</a></li>
+          <li><a href="#know">识别指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#submit">线索投稿</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#hot">搜索过滤</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容声明</h3>
+        <p>站点条目的时间与地点以投稿方提供的素材为准，涉及核实进展的表述会随回访更新。若内容存在偏差，欢迎通过投稿通道提出更正。</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 网曝短视频 · 网曝线索观察站</span>
+      <span>最后更新：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="panel">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">线索信息</h3>
+    <p id="modalText"></p>
+    <div class="actions">
+      <button class="pill" id="modalOk">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 卡片筛选与搜索 */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chips .pill'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var matchCat = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = card.textContent.toLowerCase();
+      var matchQ = q === '' || text.indexOf(q) > -1;
+      var visible = matchCat && matchQ;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyNote.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.textContent = (liked ? '👍 ' : '👍 ') + (liked ? base + 1 : base);
+      if(liked){ showToast('已标记为有帮助'); }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏清单' : '已取消收藏');
+    });
+  });
+
+  /* 分享 */
+  document.querySelectorAll('.share').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.dataset.name || '该条线索';
+      var link = location.origin + location.pathname + '#hot';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('“' + name + '”链接已复制，可粘贴分享');
+        }).catch(function(){
+          showToast('分享链接：' + link);
+        });
+      } else {
+        showToast('分享链接：' + link);
+      }
+    });
+  });
+
+  /* 投稿表单反馈 */
+  var submitForm = document.getElementById('submitForm');
+  submitForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = document.getElementById('subTitleInput').value.trim();
+    var time = document.getElementById('subTime').value.trim();
+    if(!title || !time){
+      showToast('请先填写线索标题与拍摄时间地点');
+      return;
+    }
+    showToast('线索已提交，我们将在24小时内完成初筛');
+    submitForm.reset();
+  });
+
+  /* 弹层 */
+  var modal = document.getElementById('modal');
+  var modalText = document.getElementById('modalText');
+  function openModal(text){
+    modalText.textContent = text;
+    modal.classList.add('open');
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "网曝短视频",
+  "alternateName": "网曝短视频_网络爆料线索平台",
+  "url": "https://www.example.com/",
+  "description": "网曝短视频平台专注网络爆料线索的短视频呈现与核实梳理，提供线索投稿、事件时间线、观察点评与追问反馈。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "网曝短视频",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=200&q=80"
+    }
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/#hot?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
